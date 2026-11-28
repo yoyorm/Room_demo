@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>房间 · THE ROOM</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main id="stage">
+    <canvas id="game" width="1440" height="810" tabindex="0"></canvas>
+  </main>
+
+  <div id="error-overlay" class="hidden" role="alert">
+    <div class="error-box">
+      <h2>运行错误 / Runtime Error</h2>
+      <pre id="error-message"></pre>
+    </div>
+  </div>
+
+  <script>
+    // 全局错误兜底展示，便于双击 index.html 调试定位
+    (function () {
+      function showError(msg) {
+        var overlay = document.getElementById("error-overlay");
+        var text = document.getElementById("error-message");
+        if (overlay && text) {
+          text.textContent = (text.textContent ? text.textContent + "\n" : "") + msg;
+          overlay.classList.remove("hidden");
+        }
+      }
+      window.addEventListener("error", function (e) {
+        showError((e.filename ? e.filename + ":" + e.lineno + " " : "") + e.message);
+      });
+      window.addEventListener("unhandledrejection", function (e) {
+        showError("Unhandled Promise Rejection: " + (e.reason && e.reason.stack ? e.reason.stack : e.reason));
+      });
+    })();
+  </script>
+
+  <!-- ==================== Layer 1: 01_core ==================== -->
+  <script src="js/01_core/config.js"></script>
+  <script src="js/01_core/i18n.js"></script>
+  <script src="js/01_core/math.js"></script>
+  <script src="js/01_core/event_bus.js"></script>
+  <script src="js/01_core/game_state.js"></script>
+  <script src="js/01_core/camera.js"></script>
+  <script src="js/01_core/input_manager.js"></script>
+  <script src="js/01_core/engine.js"></script>
+
+  <!-- ==================== Layer 2: 02_render ==================== -->
+  <script src="js/02_render/pixel_utils.js"></script>
+  <script src="js/02_render/sprite_cache.js"></script>
+  <script src="js/02_render/particle_system.js"></script>
+  <script src="js/02_render/light_system.js"></script>
+  <script src="js/02_render/post_fx.js"></script>
+  <script src="js/02_render/render_pipeline.js"></script>
+
+  <!-- ==================== Layer 3: 03_audio ==================== -->
+  <script src="js/03_audio/audio_engine.js"></script>
+
+  <!-- ==================== Layer 4: 04_gameplay ==================== -->
+  <script src="js/04_gameplay/player.js"></script>
+  <script src="js/04_gameplay/room_scene.js"></script>
+  <script src="js/04_gameplay/micro_interaction.js"></script>
+  <script src="js/04_gameplay/hunger_system.js"></script>
+  <script src="js/04_gameplay/thought_system.js"></script>
+  <script src="js/04_gameplay/monologue_system.js"></script>
+
+  <!-- ==================== Layer 7: 07_ui ==================== -->
+  <script src="js/07_ui/ui_primitives.js"></script>
+  <script src="js/07_ui/ui_hud.js"></script>
+  <script src="js/07_ui/ui_monologue.js"></script>
+  <script src="js/07_ui/ui_overlays.js"></script>
+
+  <!-- ==================== Layer 5: 05_interactions ==================== -->
+  <script src="js/05_interactions/mi_curtain.js"></script>
+  <script src="js/05_interactions/mi_radio.js"></script>
+  <script src="js/05_interactions/mi_cooking.js"></script>
+  <script src="js/05_interactions/mi_smartlock.js"></script>
+
+  <!-- ==================== Layer 6: 06_scenes ==================== -->
+  <script src="js/06_scenes/lore_data.js"></script>
+  <script src="js/06_scenes/lore_data_en.js"></script>
+  <script src="js/06_scenes/scene_cover.js"></script>
+  <script src="js/06_scenes/scene_bedroom.js"></script>
+  <script src="js/06_scenes/scene_living_kitchen.js"></script>
+  <script src="js/06_scenes/scene_balcony.js"></script>
+  <script src="js/06_scenes/scene_entryway.js"></script>
+  <script src="js/06_scenes/scene_stairwell.js"></script>
+  <script src="js/06_scenes/scene_ending.js"></script>
+  <script src="js/06_scenes/scene_devlab.js"></script>
+
+  <!-- ==================== Entry: main.js ==================== -->
+  <script src="js/main.js"></script>
+</body>
+</html>

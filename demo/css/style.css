@@ -1,0 +1,85 @@
+/* ============================================================
+   《房间》全局样式
+   - 极简暗底居中布局
+   - 16:9 响应式自适应，像素整数放大保持锐利
+   ============================================================ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #0b0a0c;
+  color: #f0d3a0;
+  font-family: "Noto Serif SC", "Songti SC", "STSong", "PingFang SC", "Microsoft YaHei", serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0b0a0c;
+}
+
+#game {
+  display: block;
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  aspect-ratio: 16 / 9;
+  background-color: #0b0a0c;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  outline: none;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.75);
+}
+
+#error-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(11, 10, 12, 0.94);
+  padding: 24px;
+}
+
+#error-overlay.hidden {
+  display: none;
+}
+
+.error-box {
+  max-width: 680px;
+  width: 100%;
+  background: #171114;
+  border: 2px solid #a94a2f;
+  padding: 20px 24px;
+  color: #f0d3a0;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+}
+
+.error-box h2 {
+  font-size: 18px;
+  margin-bottom: 12px;
+  color: #f0ad5a;
+}
+
+.error-box pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #fff0cf;
+}
